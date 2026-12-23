@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Chips, EMAIL, PageLink, Panel, Parts, RESUME, SectionLink, useTitle } from "../components.jsx";
+import { Chips, EMAIL, EmailLink, PageLink, Panel, Parts, RESUME, SectionLink, useTitle } from "../components.jsx";
 import { reduce, setMotionPaused } from "../motion.js";
 import Scene from "../Scene.jsx";
 import { startWorld } from "../world.js";
@@ -79,7 +79,7 @@ export default function Home() {
             <p className="lead">I build machine learning and LLM applications in Python, and I test them until I find where they fail.</p>
             <p>Final-year Computer Engineering student in Surat, India. Looking for an AI/ML or software internship from January 2027, remote or in-office in India.</p>
             <p className="actions">
-              <a className="button" href={`mailto:${EMAIL}`}>Email me</a>
+              <EmailLink className="button">Email me</EmailLink>
               <a className="button quiet" href={RESUME} download>Download resume</a>
             </p>
           </div>
@@ -213,7 +213,7 @@ export default function Home() {
         <Panel className="cave">
           <h2>Have an internship in mind?</h2>
           <p>I’m available from January 2027.</p>
-          <p className="email"><a href={`mailto:${EMAIL}`}>tattvam74@gmail.com</a></p>
+          <p className="email"><EmailLink>{EMAIL}</EmailLink></p>
           <p className="links">
             <a href="https://www.linkedin.com/in/tattvam-kajavadara">LinkedIn</a>
             <a href="https://github.com/Tattvam21">GitHub</a>

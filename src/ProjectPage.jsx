@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { EMAIL, PageLink, Panel, SectionLink, useTitle } from "./components.jsx";
+import { EmailLink, PageLink, Panel, SectionLink, useTitle } from "./components.jsx";
 import { reduce } from "./motion.js";
 import { drawTile } from "./tiles.js";
 
@@ -50,6 +50,6 @@ export function Section({ id, title, tone = "", opening = false, children }) {
 export const Closing = ({ back }) => (
   <p className="actions">
     <PageLink to={back}>Back to portfolio</PageLink>
-    <a className="button quiet" href={`mailto:${EMAIL}`}>Email me</a>
+    <EmailLink className="button quiet">Email me</EmailLink>
   </p>
 );

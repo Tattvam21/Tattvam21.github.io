@@ -29,6 +29,27 @@ export function SectionLink({ to, children }) {
   return <Link to={`#${to}`} preventScrollReset onClick={() => glideTo(to)}>{children}</Link>;
 }
 
+// Opens the visitor's mail app and also copies the address, because a mail link
+// does nothing on a computer without a mail app.
+export function EmailLink({ className, children }) {
+  const [note, setNote] = useState("");
+  useEffect(() => {
+    if (!note) return;
+    const timer = setTimeout(() => setNote(""), 4000);
+    return () => clearTimeout(timer);
+  }, [note]);
+  const copy = () => {
+    const done = navigator.clipboard?.writeText(EMAIL) ?? Promise.reject();
+    done.then(() => setNote("Email address copied"), () => setNote(EMAIL));
+  };
+  return (
+    <>
+      <a className={className} href={`mailto:${EMAIL}`} onClick={copy}>{note || children}</a>
+      <span className="sr" role="status">{note}</span>
+    </>
+  );
+}
+
 // Opens another page of the site without a reload.
 export function PageLink({ className = "button", ...props }) {
   return <Link className={className} viewTransition {...props} />;
