@@ -46,7 +46,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .note { margin-top: 0.6rem; font-size: 0.9375rem; }
 .project-lead { font-size: 1.2rem; line-height: 1.45; }
 .panel > p > a, .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.panel a:hover { color: var(--gold); }
+.panel a:not(.button):hover { color: var(--gold); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Clipping only starts once a box is seen: a clipped box can count as off screen */
@@ -150,7 +150,7 @@ textarea { resize: vertical; }
 .section-head h2 { font-size: clamp(3.25rem, 6.5vw, 5.5rem); line-height: 0.8; text-shadow: 4px 4px 0 var(--night); }
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .filters button { min-height: 44px; padding: 0 0.9rem; border: 3px solid var(--white); background: var(--night); color: var(--white); font: 400 1.35rem/1 var(--pixel); cursor: pointer; }
-.filters button:hover { color: var(--gold); }
+.filters button:not([aria-pressed="true"]):hover { color: var(--gold); }
 .filters [aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--night); }
 
 .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; }
