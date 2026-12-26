@@ -158,7 +158,7 @@ textarea { resize: vertical; }
 .home .card > * + * { margin-top: 0; }
 .wide { grid-column: 1 / -1; }
 .home .wide { width: 100%; }
-.half, .filtered .third { grid-column: span 3; }
+.half { grid-column: span 3; }
 .third { grid-column: span 2; }
 .bar-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.55rem 1.25rem; background: var(--white); color: var(--night); font: 400 1.4rem/1.1 var(--pixel); }
 .card-body { display: flex; flex: 1; flex-direction: column; gap: 1.1rem; padding: 1.5rem 1.25rem; }
@@ -183,6 +183,10 @@ textarea { resize: vertical; }
   .wide .scene { grid-column: 2; grid-row: 1; align-self: center; }
   .wide .scene + div { grid-column: 1; grid-row: 1; }
   .wide .stats, .wide .steps, .wide .chips { grid-column: 1 / -1; }
+  /* A wide project without a picture: text on the left, facts on the right */
+  #projects .wide > .card-body:not(:has(.scene)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 1.4rem 2.25rem; padding: 1.75rem; }
+  #projects .wide > .card-body:not(:has(.scene)) > :first-child { grid-row: span 2; }
+  #projects .wide > .card-body:not(:has(.scene)) > .stats, #projects .wide > .card-body:not(:has(.scene)) > .chips { grid-column: 2; }
 }
 
 .steps, .path { display: grid; gap: 1rem 1.5rem; padding: 0; list-style: none; }
@@ -301,7 +305,7 @@ td:nth-child(2) { width: 36%; }
   .narrow-only { display: block; }
 }
 @media (max-width: 800px) {
-  .half, .filtered .third { grid-column: 1 / -1; }
+  .half { grid-column: 1 / -1; }
   .steps, .awards, .contact .card { grid-template-columns: 1fr; }
   .awards, .grid { gap: 1.5rem; }
   .wide .stats { flex-direction: column; gap: 0; }

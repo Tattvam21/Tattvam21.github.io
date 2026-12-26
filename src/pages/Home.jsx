@@ -60,7 +60,7 @@ const projects = [
     id: "rain", size: "half", tone: "storm", kind: "Computer vision", year: "2026", name: "Heavy rainfall nowcasting",
     lead: "A neural network that predicts heavy rain from INSAT-3D satellite images and shows what it was looking at.",
     text: "It learned from about 49,000 image patches, split in time order. A heatmap shows which part of the cloud led to each prediction.",
-    stats: [["0.84", "F1-score"], ["92%", "accuracy"]],
+    stats: [["0.84", "F1-score"], ["92%", "accuracy"], ["3,069", "image sequences in the data"]],
     stack: ["PyTorch", "TensorFlow", "CNN", "Grad-CAM", "FastAPI", "Next.js"],
     page: "/rainfall/", code: [["View code", "insat-heavy-rain-nowcasting"]],
     label: "Animation: three satellite pictures pass through a neural network and become a heatmap and a chance of rain. The values are only an illustration.",
@@ -69,7 +69,7 @@ const projects = [
     id: "persona", size: "half", tone: "cave", kind: "LLM apps", year: "2026", name: "AI Persona Engine",
     lead: "Chat with a coding mentor, a technical interviewer and a career coach, who each keep their own memory of you.",
     text: "One trained classifier sorts what is worth remembering, and another checks each message for safety. The language model runs on your own machine.",
-    stats: [["3", "characters with their own memory"], ["2", "trained classifiers"]],
+    stats: [["3", "characters with their own memory"], ["2", "trained classifiers"], ["1,320", "labelled examples to learn from"]],
     stack: ["FastAPI", "Ollama", "ChromaDB", "scikit-learn", "SQLite", "Next.js"],
     page: "/persona/", code: [["View code", "AI-perosna-engine"]],
     label: "Animation: three characters take turns speaking, and useful facts are filed on each one's own shelf.",
@@ -77,18 +77,21 @@ const projects = [
   {
     id: "consultation", size: "third", kind: "Text classification", name: "Consultation comment analysis",
     text: "Sorts public comments on government consultations into negative, neutral, positive or suggestion, and shows the results on a dashboard.",
+    stats: [["4", "kinds of comment"]],
     stack: ["DistilBERT", "PyTorch", "Streamlit", "Plotly"],
     code: [["View code", "Sentiment-analysis-of-comments-received-through-E-consultation-module"]],
   },
   {
     id: "toxic", size: "third", kind: "Text classification", name: "Toxic comment detection",
     text: "A text CNN that checks a comment for six kinds of abuse, such as threats and insults. How strict it is can be adjusted for each kind.",
+    stats: [["6", "kinds of abuse"]],
     stack: ["TensorFlow", "Keras", "Streamlit"],
     code: [["View code", "Toxic-Comment-Detection-CNN"]],
   },
   {
     id: "grid", size: "third", kind: "Algorithms", name: "Smart grid load balancing",
     text: "Compares two ways to share power demand. On generated data, the quick method overloaded transformers. The exact one never did, but left some demand unserved.",
+    stats: [["2", "methods compared"]],
     stack: ["Python", "Dynamic programming", "Greedy"],
     code: [["View code", "Load-Balancing-in-Smart-Grids-Divide-Conquer-Dynamic-Programming"]],
   },
@@ -172,7 +175,9 @@ function Project({ id, size, tone = "", kind, year, name, lead, text, stats, sta
 
 function Projects() {
   const [kind, setKind] = useState("All");
-  const shown = projects.filter((p) => kind === "All" || p.kind === kind);
+  // A filtered list is short, so its cards grow to fill the row
+  const found = projects.filter((p) => p.kind === kind);
+  const shown = kind === "All" ? projects : found.map((p) => ({ ...p, size: p.page || found.length === 1 ? "wide" : "half" }));
   return (
     <section id="projects" className="wrap" aria-labelledby="proj-title">
       <div className="section-head">
@@ -181,7 +186,7 @@ function Projects() {
           {kinds.map((k) => <button type="button" key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>)}
         </div>
       </div>
-      <div className={`grid ${kind === "All" ? "" : "filtered"}`}>{shown.map((p) => <Project key={p.id} {...p} />)}</div>
+      <div className="grid">{shown.map((p) => <Project key={p.id} {...p} />)}</div>
     </section>
   );
 }
