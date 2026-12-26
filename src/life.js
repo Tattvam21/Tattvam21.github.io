@@ -17,10 +17,10 @@ export function drawOrbit(w) {
   const { t, W, H, small, rect, far } = w;
   const put = w.put, drift = (y, f) => y - w.cam * f;
   const { lane, stage } = w.mark;
-  const moonY = lane ? drift(W < 300 ? 10 : H * 0.09, 0.3) : drift(stage + 18, 0.9);
-  if (seen(w, moonY, 51)) put(moon, lane ? W * 0.64 : W * 0.06, moonY);
+  const moonY = lane ? drift(Math.max(H * 0.45, w.mark.nameEnd + 2), 0.3) : drift(stage + 18, 0.9);
+  if ((!lane || W > 310) && seen(w, moonY, 51)) put(moon, lane ? W * 0.62 : W * 0.06, moonY);
   if (lane) {
-    const x = W * 0.62, y = drift(H * 0.52, 0.45);
+    const x = w.mark.x - 14, y = drift(H * 0.82, 0.45);
     if (seen(w, y - 6, 40)) {
       const ring = (front) => { for (let a = 0; a < 80; a++) {
         const s = Math.sin((a / 80) * 6.283), c = Math.cos((a / 80) * 6.283);

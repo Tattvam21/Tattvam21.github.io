@@ -6,7 +6,10 @@ let lenis = null;
 
 let paused = reduce.matches;
 export const isPaused = () => paused;
-export const setMotionPaused = (value) => { paused = value; };
+export const setMotionPaused = (value) => {
+  paused = value;
+  document.documentElement.classList.toggle("still", value); // stops the CSS ticker too
+};
 
 export function startSmoothScroll() {
   if (reduce.matches) return;

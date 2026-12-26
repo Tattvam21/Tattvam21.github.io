@@ -25,8 +25,8 @@ export function Panel({ as: Tag = "div", className = "", boot = true, children, 
 }
 
 // Glides to a section of the same page.
-export function SectionLink({ to, children }) {
-  return <Link to={`#${to}`} preventScrollReset onClick={() => glideTo(to)}>{children}</Link>;
+export function SectionLink({ to, onClick, children, ...rest }) {
+  return <Link to={`#${to}`} preventScrollReset onClick={() => { onClick?.(); glideTo(to); }} {...rest}>{children}</Link>;
 }
 
 // Opens the visitor's mail app and also copies the address, because a mail link

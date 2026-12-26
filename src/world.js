@@ -47,9 +47,10 @@ function layout() {
   const cityBox = box("#city");
   const end = Math.floor(document.documentElement.scrollHeight / P);
   mark = {
-    end, work: box("#forestallers"), rain: box("#rain"), finance: box("#finance"),
+    // Orbit behind the intro, storm behind the projects, sunset behind the jobs
+    end, nameEnd: box("h1").bottom, work: box(".highlights"), rain: box("#projects .grid"), finance: box("#experience .grid"),
     ground: Math.round(cityBox.top + (cityBox.bottom - cityBox.top) * 0.86), floor: end - 9,
-    persona: box("#persona"), more: box("#more"), cards: box(".cards"), skills: box("#skills"),
+    persona: box("#education .grid"), more: box("#skills-title"), cards: box("#skills .grid"), skills: box("#contact .panel"),
   };
   // The parachutist falls in the free lane beside the boxes, if there is one.
   const side = mark.work.left + mark.work.width;
@@ -65,8 +66,8 @@ const railAt = () => mark.persona.bottom + (mark.more.top - mark.persona.bottom)
 function buildSky() {
   const r = mark.rain, f = mark.finance, g = mark.ground;
   const stops = [
-    [0, "#0A0E2A"], [mark.work.top, "#1C1B57"], [r.top - H * 0.4, "#2E3C73"], [(r.top + r.bottom) / 2, "#3B5F7D"],
-    [r.bottom + H * 0.3, "#6A6FA0"], [f.top, "#A95C94"], [f.bottom, "#F0776C"], [g, "#FFC27A"],
+    [0, "#0A0E2A"], [Math.min(mark.work.top, r.top - H * 0.6), "#1C1B57"], [r.top - H * 0.4, "#2E3C73"], [(r.top + r.bottom) / 2, "#3B5F7D"],
+    [r.bottom + Math.min(H * 0.3, (f.top - r.bottom) / 2), "#6A6FA0"], [f.top, "#A95C94"], [f.bottom, "#F0776C"], [g, "#FFC27A"],
     [g + 1, "#56314A"], [g + H, "#36203F"], [mark.end - H, "#1A1330"], [mark.end + 50, "#0D0C1F"],
   ].map(([y, c]) => [y, rgb(c)]);
   rows = new Uint32Array((mark.end + H) * 16);
@@ -96,8 +97,8 @@ function buildScenery() {
     }
   };
   const r = mark.rain;
-  add(r.top - H * 0.7, r.bottom, small ? 9 : 14, dark, 40);
-  add(r.top - H * 0.5, r.bottom + H * 0.3, small ? 7 : 12, storm, 90);
+  add(r.top - H * 0.1, r.bottom, small ? 9 : 14, dark, 40);
+  add(r.top, r.bottom + H * 0.3, small ? 7 : 12, storm, 90);
   add(r.bottom + H * 0.5, mark.ground - H * 0.5, 7, pink, 150);
 
   city = [
@@ -125,16 +126,18 @@ function buildScenery() {
 /* The name is rebuilt from loose pixels, which scatter into stars on scroll. */
 function drawName() {
   const h1 = $("h1");
-  const wide = $(".hero").clientWidth / P;
+  const wide = h1.clientWidth / P;
   // Jersey 10 sits on a grid of 3/56 em. Draw it large, then read each cell.
-  const cell = 8, line = 13, cols = 120, lines = 28;
+  const cell = 8, line = 13, cols = 140, lines = 28;
   const g = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   g.canvas.width = cols * cell;
   g.canvas.height = lines * cell;
   g.font = `${(56 / 3) * cell}px "Jersey 10"`;
-  const words = [...h1.children].map((s) => s.textContent);
+  // One line if it can still be large, otherwise two
+  const names = [...h1.children].map((s) => s.textContent);
+  const full = names.join(" "), words = wide > (g.measureText(full).width / cell) * 2 ? [full] : names;
   const longest = Math.max(...words.map((w) => g.measureText(w).width)) / cell;
-  const k = Math.max(1, Math.min(Math.floor((wide * (small ? 1 : 0.76)) / longest), Math.floor((H * 0.56) / 27)));
+  const k = Math.max(1, Math.min(Math.floor(wide / longest), Math.floor((H * 0.42) / 27)));
   words.forEach((w, i) => g.fillText(w, 0, (10 + i * line) * cell));
   const data = g.getImageData(0, 0, cols * cell, lines * cell).data;
   letters = [];
@@ -144,7 +147,7 @@ function drawName() {
   }
   letters.k = k;
   h1.classList.add("drawn");
-  h1.style.height = (line * 2 + 1) * k * P + "px";
+  h1.style.height = (line * words.length + 1) * k * P + "px";
   const r = h1.getBoundingClientRect();
   letters.left = Math.round(r.left / P);
   letters.top = Math.round((r.top + scrollY) / P);
@@ -181,7 +184,7 @@ function drawBackground() {
 }
 
 // Stars keep clear of small text.
-const quiet = [...document.querySelectorAll(".intro")];
+const quiet = [...document.querySelectorAll(".intro, .frame-top")];
 function drawSpace(t) {
   const clear = quiet.map((e) => e.getBoundingClientRect()).filter((r) => r.bottom > 0 && r.top < innerHeight)
     .map((r) => [r.left / P - 2, r.top / P - 1, r.right / P + 1, r.bottom / P + 1]);
@@ -197,7 +200,7 @@ function drawSpace(t) {
   }
   // Satellite
   if (!mark.lane) return;
-  const y = H * (small ? 0.1 : 0.17) - cam * 0.8 + Math.sin(t * 0.8) * 2, x = small ? W * 0.3 : W * 0.54;
+  const y = H * 0.13 - cam * 0.8 + Math.sin(t * 0.8) * 2, x = mark.x;
   if (y > -30 && y < H + 20) {
     const s = small ? 0.62 : 1, w = Math.round(17 * s);
     for (const side of [-1, 1]) {
@@ -236,7 +239,7 @@ function drawWeather(t, ground) {
     put(c.img, ((c.x * span + t * c.v) % span) - c.img.width, y);
   }
   const r = mark.rain, mid = cam + H / 2;
-  const heavy = Math.min(part(mid, r.top - H * 0.5, r.top + H * 0.2), part(mid, r.bottom + H * 0.9, r.bottom + H * 0.1));
+  const heavy = Math.min(part(mid, r.top - H * 0.5, r.top + H * 0.2), part(mid, r.bottom + H * 0.45, r.bottom - H * 0.1));
   const n = Math.round(heavy * (small ? 70 : 220));
   const slide = reduce.matches ? 0 : cam * 0.5;
   for (let i = 0; i < n; i++) {
