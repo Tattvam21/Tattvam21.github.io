@@ -29,7 +29,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .top { position: sticky; top: 0; z-index: 2; background: var(--night); }
 .top nav { display: flex; column-gap: 1.75rem; width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
 .top a { display: inline-flex; align-items: center; min-height: 48px; font: 400 1.5rem/1 var(--pixel); text-decoration: none; }
-.top a:hover { color: var(--gold); }
+.top a:hover { text-decoration: underline; }
 
 /* Boxes with notched pixel corners */
 .panel, .button, .hud { box-shadow: 0 calc(-1 * var(--px)) var(--edge), 0 var(--px) var(--edge), var(--px) 0 var(--edge), calc(-1 * var(--px)) 0 var(--edge); }
@@ -46,7 +46,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .note { margin-top: 0.6rem; font-size: 0.9375rem; }
 .project-lead { font-size: 1.2rem; line-height: 1.45; }
 .panel > p > a, .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.panel a:not(.button):hover { color: var(--gold); }
+.panel a:not(.button):hover { text-decoration-thickness: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Clipping only starts once a box is seen: a clipped box can count as off screen */
@@ -88,7 +88,7 @@ dt { font: 400 1.5rem/1.1 var(--pixel); color: var(--gold); }
 .hud { --edge: transparent; position: fixed; right: 1.25rem; top: 2px; z-index: 2; display: flex; align-items: center; gap: 1rem; padding-left: 0.9rem; background: var(--night); font: 400 1.4rem/1 var(--pixel); }
 .hud[hidden] { display: none; }
 .hud button { min-height: 44px; padding: 0 0.9rem; border: 0; background: #2A3270; color: inherit; font: inherit; cursor: pointer; }
-.hud button:hover { color: var(--gold); }
+.hud button:hover { background: var(--white); color: var(--night); }
 
 @media (max-width: 800px) {
   .top nav { justify-content: space-between; column-gap: 0.5rem; }
@@ -112,7 +112,7 @@ dt { font: 400 1.5rem/1.1 var(--pixel); color: var(--gold); }
 .top .logo { gap: 0.6rem; }
 .logo b { padding: 0.35rem 0.45rem; background: var(--gold); color: var(--night); font-weight: 400; }
 .tool, .top .tool { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.8rem; border: 0; background: #2A3270; color: var(--white); font: 400 1.4rem/1 var(--pixel); text-decoration: none; cursor: pointer; }
-.tool:hover { color: var(--gold); }
+.tool:hover, .top .tool:hover { background: var(--white); color: var(--night); text-decoration: none; }
 .top .tool.gold { background: var(--gold); color: var(--night); }
 .top .tool.gold:hover { background: var(--white); }
 .narrow-only { display: none; }
@@ -125,7 +125,7 @@ input, textarea { width: 100%; padding: 0.65rem 0.8rem; border: 3px solid #8E9AD
 textarea { resize: vertical; }
 .search ul { margin-top: 1rem; padding: 0; list-style: none; }
 .search li a, .search .none { display: flex; align-items: center; min-height: 44px; padding: 0 0.75rem; text-decoration: none; }
-.search li a:hover, .search li a:focus-visible { background: #2A3270; color: var(--gold); outline-offset: -4px; }
+.search li a:hover, .search li a:focus-visible { background: #2A3270; outline-offset: -4px; }
 
 .home .hero { justify-content: center; gap: 1.5rem; min-height: calc(100vh - 100px); min-height: calc(100svh - 100px); }
 .status { align-self: flex-start; padding: 0.45rem 0.9rem; background: var(--gold); color: var(--night); font: 400 1.4rem/1.1 var(--pixel); }
@@ -150,7 +150,7 @@ textarea { resize: vertical; }
 .section-head h2 { font-size: clamp(3.25rem, 6.5vw, 5.5rem); line-height: 0.8; text-shadow: 4px 4px 0 var(--night); }
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .filters button { min-height: 44px; padding: 0 0.9rem; border: 3px solid var(--white); background: var(--night); color: var(--white); font: 400 1.35rem/1 var(--pixel); cursor: pointer; }
-.filters button:not([aria-pressed="true"]):hover { color: var(--gold); }
+.filters button:not([aria-pressed="true"]):hover { background: var(--white); color: var(--night); }
 .filters [aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--night); }
 
 .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; }
