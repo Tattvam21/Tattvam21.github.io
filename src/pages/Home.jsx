@@ -220,7 +220,7 @@ export default function Home() {
     <div className="home">
       <header className="top">
         <div className="top-row">
-          <SectionLink to="top" className="logo"><b aria-hidden="true">TK</b><span>Tattvam Kajavadara</span></SectionLink>
+          <SectionLink to="top" className="logo" aria-label="Tattvam Kajavadara, back to top"><b aria-hidden="true">TK</b><span>Tattvam Kajavadara</span></SectionLink>
           <nav aria-label="Main">
             <SectionLink to="projects">Projects</SectionLink>
             <SectionLink to="experience">Experience</SectionLink>
