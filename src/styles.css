@@ -156,6 +156,21 @@ textarea { resize: vertical; }
 .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; }
 .card { display: flex; flex-direction: column; padding: 0; }
 .home .card > * + * { margin-top: 0; }
+
+/* Project cards float while pointed at. --float is how far the card has lifted, --bob the drift.
+   Leaving freezes the drift and eases --float back to 0, so the card never jumps. */
+@property --float { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --bob { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes bob { to { --bob: 1; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #projects .card { position: relative; transform: translateY(calc(var(--float) * (-8px - 6px * var(--bob)))); transition: --float 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #projects .card.on { animation: boot 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), bob 1.5s ease-in-out infinite alternate; animation-play-state: running, paused; }
+  #projects .card:is(:hover, :has(:focus-visible)) { --float: 1; z-index: 1; will-change: transform; }
+  html:not(.still) #projects .card:is(:hover, :has(:focus-visible)) { animation-play-state: running; }
+  /* The shadow also keeps the pointer on the card when its lower edge lifts away */
+  #projects .card::after { content: ""; position: absolute; inset: 100% 0 auto; height: 26px; padding: 14px 20px 0; background: rgb(5 7 25 / 0.45) content-box; opacity: var(--float); pointer-events: none; }
+  #projects .card:hover::after { pointer-events: auto; }
+}
 .wide { grid-column: 1 / -1; }
 .home .wide { width: 100%; }
 .half { grid-column: span 3; }
