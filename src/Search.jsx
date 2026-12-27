@@ -38,7 +38,7 @@ export default function Search() {
             <li key={name}>
               {to[0] === "#" ? <SectionLink to={to.slice(1)} onClick={close}>{name}</SectionLink>
                 : to.endsWith("/") ? <PageLink className="" to={to}>{name}</PageLink>
-                : <a href={to} onClick={close}>{name}</a>}
+                : <a href={to} target={to === RESUME ? "_blank" : undefined} rel="noopener" onClick={close}>{name}</a>}
             </li>
           ))}
           {!found.length && <li className="none">Nothing matches. Try “rain” or “resume”.</li>}

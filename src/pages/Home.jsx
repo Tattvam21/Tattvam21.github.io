@@ -245,7 +245,7 @@ export default function Home() {
             </div>
             <p className="actions">
               <SectionLink to="projects" className="button">See my projects</SectionLink>
-              <a className="button quiet" href={RESUME} download>Resume</a>
+              <a className="button quiet" href={RESUME} target="_blank" rel="noopener">Resume</a>
               <a className="button quiet" href={LINKEDIN}>LinkedIn</a>
               <EmailLink className="button quiet">Email me</EmailLink>
             </p>
@@ -344,7 +344,7 @@ export default function Home() {
             <p className="links">
               <a href={LINKEDIN}>LinkedIn</a>
               <a href={GITHUB}>GitHub</a>
-              <a href={RESUME} download>Resume (PDF)</a>
+              <a href={RESUME} target="_blank" rel="noopener">Resume (PDF)</a>
               <SectionLink to="top">Back to orbit</SectionLink>
             </p>
           </div>
