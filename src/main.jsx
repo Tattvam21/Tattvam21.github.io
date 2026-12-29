@@ -6,6 +6,7 @@ import Shell from "./Shell.jsx";
 import Home from "./pages/Home.jsx";
 import Finance from "./pages/Finance.jsx";
 import Internship from "./pages/Internship.jsx";
+import Legal from "./pages/Legal.jsx";
 import Persona from "./pages/Persona.jsx";
 import Rainfall from "./pages/Rainfall.jsx";
 import "./styles.css";
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/finance", element: <Finance /> },
       { path: "/internship", element: <Internship /> },
+      { path: "/legal", element: <Legal /> },
       { path: "/rainfall", element: <Rainfall /> },
       { path: "/persona", element: <Persona /> },
       { path: "*", element: <Home /> },

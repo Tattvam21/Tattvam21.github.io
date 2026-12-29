@@ -73,7 +73,7 @@ h1.drawn { overflow: hidden; color: transparent; font-size: 3rem; }
 
 #projects, #experience { padding-top: 7rem; scroll-margin-top: -2rem; }
 #education, #skills { padding-top: 12rem; scroll-margin-top: -7rem; }
-#rain, #finance, #persona, #forestallers { scroll-margin-top: 5rem; }
+#legal, #rain, #finance, #persona, #forestallers { scroll-margin-top: 5rem; }
 .city { height: 85vh; }
 dl > div + div { margin-top: 1.4rem; }
 dt { font: 400 1.5rem/1.1 var(--pixel); color: var(--gold); }
@@ -295,6 +295,7 @@ td:nth-child(2) { width: 36%; }
 .clouds .backdrop, .clouds .journey > h2, .clouds .journey > .project-lead { background: #0E2430; }
 .clouds .track li p { background: #14303E; color: #CFE4EE; border-color: #3B6F87; }
 .clouds .chips li, .clouds .panel .chips li + li { background: #245062; }
+.library .bar::after { background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 3px), #1D1230 calc(5% - 3px) 5%); }
 .clouds .bar { background: #0B1E2A; }
 .clouds .bar::after { background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 3px), #14303E calc(5% - 3px) 5%); }
 .library .backdrop, .library .journey > h2, .library .journey > .project-lead { background: #160C26; }

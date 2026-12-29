@@ -57,6 +57,15 @@ const projects = [
     label: "Animation: a spoken question goes to three AI agents, a report is written and checked, and a person stamps it.",
   },
   {
+    id: "legal", size: "wide", kind: "LLM apps", year: "2026", name: "Legal Research Assistant",
+    lead: "Ask about Indian IT or data protection law and get an answer that names the exact section, or a clear refusal when the law doesn’t say.",
+    text: "Code checks every citation before an answer is shown, and warns when a section is omitted or not yet in force. The model runs on your own computer, so questions stay private.",
+    stats: [["37 of 40", "answers cited an expected section"], ["10 of 10", "questions outside these laws refused"], ["224", "sections, rules and schedules"]],
+    stack: ["Python", "FastAPI", "RAG", "Ollama", "Qwen3", "bge-m3", "SQLite", "Docker"],
+    page: "/legal/", code: [["View code", "legal-research-assistant"]],
+    label: "Animation: a light searches four law books, an answer is written with its section marked, and a check either approves it or refuses it.",
+  },
+  {
     id: "rain", size: "half", tone: "storm", kind: "Computer vision", year: "2026", name: "Heavy rainfall nowcasting",
     lead: "A neural network that predicts heavy rain from INSAT-3D satellite images and shows what it was looking at.",
     text: "It learned from about 49,000 image patches, split in time order. A heatmap shows which part of the cloud led to each prediction.",

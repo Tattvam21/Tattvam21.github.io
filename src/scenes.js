@@ -128,4 +128,40 @@ function persona(g, t) {
     if (on && c > 1.7) { const q = ease((c - 1.7) / 1); box(tint, x + 14 + q * 6, 53 + q * 16, 5, 7); box(top, x + 14 + q * 6, 55 + q * 16, 5, 2); }
   });
 }
-export const scenes = { records, rain, finance, persona };
+
+// Four law books are searched and an answer is written with its section marked.
+// The check lets it through, or, every other time, refuses it.
+function legal(g, t) {
+  const { box, frame, tick } = kit(g);
+  box("#10153C", 0, 0, 128, 84);
+  for (let i = 0; i < 6; i++) box("#1C2358", 0, i * 15, 128, 1);
+  box("#6B3A22", 0, 74, 128, 3); box("#3A2230", 0, 77, 128, 7);
+  const c = t % 8, refused = Math.floor(t / 8) % 2 === 1, sweep = Math.min(3, Math.floor(c / 0.6)), searching = c < 2.4;
+  const found = refused ? -1 : 2;
+  [["#A8324A", 44], ["#2F6E9E", 38], ["#2F9E5B", 47], ["#C98412", 40]].forEach(([ink, h], i) => {
+    const x = 5 + i * 11, up = (searching && sweep === i) || (!searching && found === i) ? 4 : 0, y = 74 - h - up;
+    box(ink, x, y, 10, h); box("#0A0E2A", x + 9, y, 1, h); box("#F2F5FF", x + 2, y + 5, 5, 7); box(ink, x + 3, y + 7, 3, 1); box(ink, x + 3, y + 9, 3, 1);
+    box("#FFC02E", x, y + h - 8, 9, 1); box("#FFC02E", x, y + h - 5, 9, 1);
+  });
+  if (searching) {
+    const x = 6 + ease(c / 2.4) * 33, y = 13;
+    g.globalAlpha = 0.22; box("#FFE066", x - 1, y + 9, 11, 52); g.globalAlpha = 1;
+    frame("#F2F5FF", x, y - 2, 10, 10); box("#6BFFD0", x + 2, y, 6, 6); box("#F2F5FF", x + 9, y + 7, 2, 2); box("#F2F5FF", x + 11, y + 9, 3, 3);
+  }
+  // Pieces of law travel to the page
+  for (let i = 0; i < 4; i++) { const q = (c - 1.6 - i * 0.25) / 0.8; if (q > 0 && q < 1) { box("#FFF1DC", 44 + q * 26, 40 - Math.sin(q * 3.14) * 16, 7, 5); box("#8C7A9A", 45 + q * 26, 42 - Math.sin(q * 3.14) * 16, 5, 1); } }
+  box("#FFF1DC", 72, 7, 48, 61); box("#D9BFB9", 119, 7, 1, 61); box("#2A3270", 76, 11, 24, 3);
+  for (let i = 0; i < 6; i++) {
+    const n = ease((c - 2.6 - i * 0.3) / 0.3), long = 16 + hash(i + 3) * 8;
+    box("#8C7A9A", 76, 19 + i * 5, n * long, 1);
+    if (n === 1) box(refused && c > 5 ? "#F2494F" : "#FFC02E", 78 + long, 17 + i * 5, 9, 4);
+  }
+  // The check reads down the page, then decides
+  if (c > 4.4 && c < 5.4) { g.globalAlpha = 0.5; box("#6BFFD0", 72, 14 + (c - 4.4) * 36, 48, 2); g.globalAlpha = 1; }
+  if (c > 5.4) {
+    const ink = refused ? "#F2494F" : "#2F9E5B", s = c < 5.55 ? 1 : 0;
+    frame(ink, 85 - s, 51 - s, 22 + s * 2, 14 + s * 2); frame(ink, 86, 52, 20, 12);
+    if (refused) for (let i = 0; i < 7; i++) { box(ink, 92 + i, 55 + i, 2, 1); box(ink, 98 - i, 55 + i, 2, 1); } else tick(ink, 93, 55);
+  }
+}
+export const scenes = { records, rain, finance, persona, legal };

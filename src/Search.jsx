@@ -3,7 +3,7 @@ import { EMAIL, PageLink, RESUME, SectionLink } from "./components.jsx";
 
 const places = [
   ["Projects", "#projects"], ["Experience", "#experience"], ["Education and awards", "#education"], ["Skills", "#skills"], ["Contact", "#contact"],
-  ["Finance Operations AI Suite", "/finance/"], ["Heavy rainfall nowcasting", "/rainfall/"], ["AI Persona Engine", "/persona/"], ["How I worked at Forestallers", "/internship/"],
+  ["Finance Operations AI Suite", "/finance/"], ["Legal Research Assistant", "/legal/"], ["Heavy rainfall nowcasting", "/rainfall/"], ["AI Persona Engine", "/persona/"], ["How I worked at Forestallers", "/internship/"],
   ["Resume (PDF)", RESUME], ["GitHub", "https://github.com/Tattvam21"], ["LinkedIn", "https://www.linkedin.com/in/tattvam-kajavadara"], ["Email", `mailto:${EMAIL}`],
 ];
 
