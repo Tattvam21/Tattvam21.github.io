@@ -60,7 +60,7 @@ const projects = [
     id: "retail", size: "wide", tone: "storm", kind: "LLM apps", year: "2027", name: "Retail Data Analyst Agent",
     lead: "Managers ask about sales in plain English, and a team of AI agents answers with the table, the SQL and the company rules behind it.",
     text: "Code blocks unsafe queries and checks every number before it’s shown. The app has run on AWS, and a failing test stops a release. The agents answer from invented sales data.",
-    stats: [["29 of 30", "test questions right, against 10 for the AI model alone"], ["223", "automated tests, run on every upload"], ["1 million", "rows of real UK sales loaded by its data pipeline"]],
+    stats: [["29 of 30", "test questions right, against 10 for the AI model alone"], ["225", "automated tests, run on every upload"], ["1 million", "rows of real UK sales loaded by its data pipeline"]],
     stack: ["Python", "LangGraph", "Gemini", "RAG", "DuckDB", "FastAPI", "PyTorch", "Docker", "AWS"],
     page: "/retail/", code: [["Watch the demo", "https://youtu.be/lJU5t8VmdpE"], ["View code", "retail-data-analyst-agent"]],
     label: "Animation: a shop manager’s question becomes a query, the database answers with a bar chart, and a check approves it. Every other time, an unsafe query is stopped before it reaches the database.",
