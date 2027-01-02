@@ -164,4 +164,36 @@ function legal(g, t) {
     if (refused) for (let i = 0; i < 7; i++) { box(ink, 92 + i, 55 + i, 2, 1); box(ink, 98 - i, 55 + i, 2, 1); } else tick(ink, 93, 55);
   }
 }
-export const scenes = { records, rain, finance, persona, legal };
+
+// A manager's question becomes a query, and the database answers with a chart.
+// Every other time the query is unsafe, and is stopped at the gate.
+function retail(g, t) {
+  const { box, frame, face, tick } = kit(g);
+  const c = t % 8, unsafe = Math.floor(t / 8) % 2 === 1, ink = unsafe ? "#F2494F" : "#3FA7D6";
+  const cross = (x, y) => { for (let i = 0; i < 7; i++) { box("#F2494F", x + i, y + i, 2, 1); box("#F2494F", x + 6 - i, y + i, 2, 1); } };
+  box("#14303E", 0, 0, 128, 84);
+  for (let i = 0; i < 16; i++) { const ink = i % 2 ? "#FFF1DC" : "#F2494F"; box(ink, i * 8, 0, 8, 7); box(ink, i * 8 + 1, 7, 6, 2); }
+  // The manager at the counter
+  face(8, 45, "#1D1220", "#B9825A", "#2F9E5B", c < 1.6, t);
+  box("#A9683A", 0, 66, 128, 3); box("#6B3A22", 0, 69, 128, 15);
+  for (let i = 0; i < 8; i++) box("#8A4A2C", i * 16 + 3, 72, 10, 9);
+  if (c > 0.3) {
+    box("#F2F5FF", 4, 16, 34, 21); box("#F2F5FF", 14, 37, 5, 3); box("#F2F5FF", 14, 40, 2, 2);
+    for (let i = 0; i < 3; i++) box(ink, 8, 21 + i * 5, ease((c - 0.4 - i * 0.35) / 0.35) * [25, 18, 22][i], 2);
+  }
+  // The database, behind its gate
+  const busy = !unsafe && c > 2.7 && c < 3.6;
+  box("#2A3270", 60, 30, 20, 36);
+  for (let i = 0; i < 3; i++) { box("#5D68A8", 60, 30 + i * 12, 20, 3); box("#8E9AD6", 62, 29 + i * 12, 16, 2); box(busy && Math.floor(t * 8) % 3 === i ? "#FFC02E" : "#6BFFD0", 74, 37 + i * 12, 2, 2); }
+  const stopped = unsafe && c > 2.3;
+  box(stopped ? "#F2494F" : "#FFC02E", 50, 26, 3, unsafe || c < 2 || c > 3 ? 40 : 12);
+  const q = ease((c - 1.6) / 0.9), x = 38 + q * (unsafe ? 4 : 24) - (stopped ? ease((c - 2.5) / 0.4) * 10 : 0);
+  if (c > 1.6 && c < (unsafe ? 3.1 : 2.7)) { box(ink, x, 46, 8, 6); box("#F2F5FF", x + 2, 48, 4, 1); }
+  // The screen: one bar for each region, or nothing at all
+  box("#0A0E2A", 87, 15, 38, 45); frame(stopped ? "#F2494F" : "#F2F5FF", 87, 15, 38, 45); box("#8E9AD6", 103, 60, 6, 6);
+  if (!unsafe) {
+    [[27, "#FFC02E"], [25, "#3FA7D6"], [15, "#F2494F"], [14, "#2F9E5B"]].forEach(([h, ink], i) => { const n = Math.round(ease((c - 3.6 - i * 0.25) / 0.5) * h); box(ink, 91 + i * 8, 56 - n, 6, n); });
+    if (c > 5.4) { box("#2F9E5B", 109, 18, 13, 11); tick("#F2F5FF", 112, 20); }
+  } else if (c > 2.9) cross(102, 33);
+}
+export const scenes = { records, rain, finance, persona, legal, retail };

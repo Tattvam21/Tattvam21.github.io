@@ -43,7 +43,7 @@ const highlights = [
   ["finance", "780 tests", "About 780 automated tests cover my finance AI suite"],
   ["rain", "0.84 F1", "Predicting heavy rain from satellite images"],
 ];
-const ticker = ["Python", "PyTorch", "Computer vision", "LangGraph agents", "RAG with sources", "Anomaly detection", "FastAPI", "Grad-CAM", "Local LLMs with Ollama", "pgvector", "Docker", "React"];
+const ticker = ["Python", "PyTorch", "Computer vision", "LangGraph agents", "RAG with sources", "Anomaly detection", "FastAPI", "Grad-CAM", "Local LLMs with Ollama", "pgvector", "Docker", "AWS", "React"];
 
 const kinds = ["All", "LLM apps", "Computer vision", "Text classification", "Algorithms"];
 const projects = [
@@ -55,6 +55,15 @@ const projects = [
     stack: ["Python", "FastAPI", "LangGraph", "RAG", "pgvector", "Ollama", "WebSocket", "SSE", "Docker"],
     page: "/finance/", code: [["Assistant code", "finance-rag-assistant"], ["Agents code", "finance-ops-agents"], ["Voice code", "finance-voice-agent"]],
     label: "Animation: a spoken question goes to three AI agents, a report is written and checked, and a person stamps it.",
+  },
+  {
+    id: "retail", size: "wide", tone: "storm", kind: "LLM apps", year: "2027", name: "Retail Data Analyst Agent",
+    lead: "Managers ask about sales in plain English, and a team of AI agents answers with the table, the SQL and the company rules behind it.",
+    text: "Code blocks unsafe queries and checks every number before it’s shown. The app has run on AWS, and a failing test stops a release. The agents answer from invented sales data.",
+    stats: [["29 of 30", "test questions right, against 10 for the AI model alone"], ["223", "automated tests, run on every upload"], ["1 million", "rows of real UK sales loaded by its data pipeline"]],
+    stack: ["Python", "LangGraph", "Gemini", "RAG", "DuckDB", "FastAPI", "PyTorch", "Docker", "AWS"],
+    page: "/retail/", code: [["Watch the demo", "https://youtu.be/lJU5t8VmdpE"], ["View code", "retail-data-analyst-agent"]],
+    label: "Animation: a shop manager’s question becomes a query, the database answers with a bar chart, and a check approves it. Every other time, an unsafe query is stopped before it reaches the database.",
   },
   {
     id: "legal", size: "wide", kind: "LLM apps", year: "2026", name: "Legal Research Assistant",
@@ -143,11 +152,11 @@ const skills = [
     ["NLP", "Sentiment, intent and safety classification", "Projects"],
   ]],
   ["Backend and data", [
-    ["Python", "My main language, for models, services and tests", "Internship"],
+    ["Python", "My main language, with NumPy and pandas for shaping data", "Internship"],
     ["FastAPI", "REST APIs, live progress over SSE, and WebSocket", "Projects"],
     ["PostgreSQL and SQL", "Storing, joining and querying data", "Projects"],
     ["pytest and Docker", "About 780 tests, and services that start together", "Projects"],
-    ["NumPy and pandas", "Cleaning and shaping data", "Projects"],
+    ["AWS and GitHub Actions", "Containers that are tested, then released automatically", "Projects"],
   ]],
   ["Web, SAP and tools", [
     ["React and Next.js", "Dashboards, and this website", "Projects"],
@@ -176,7 +185,7 @@ function Project({ id, size, tone = "", kind, year, name, lead, text, stats, sta
       </div>
       <p className="card-foot">
         {page && <PageLink to={page}>See how it works</PageLink>}
-        {code.map(([what, repo]) => <a key={repo} href={`${GITHUB}/${repo}`}>{what}<span className="sr"> for {name}</span></a>)}
+        {code.map(([what, repo]) => <a key={repo} href={repo.startsWith("https:") ? repo : `${GITHUB}/${repo}`}>{what}<span className="sr"> for {name}</span></a>)}
       </p>
     </Panel>
   );

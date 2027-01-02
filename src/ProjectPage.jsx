@@ -22,7 +22,7 @@ function Backdrop({ kind }) {
 export default function ProjectPage({ title, back, links, backdrop, children }) {
   useTitle(`${title}, by Tattvam Kajavadara`);
   return (
-    <div className={`tower ${{ servers: "racks", storm: "clouds", shelves: "library" }[backdrop] || ""}`}>
+    <div className={`tower ${{ servers: "racks", shop: "racks", storm: "clouds", shelves: "library" }[backdrop] || ""}`}>
       <Backdrop kind={backdrop} />
       <header className="top">
         <nav aria-label="Main">
